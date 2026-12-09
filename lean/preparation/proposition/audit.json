@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case n = 3 is included and gives interior indices 1 and 2. Smaller n lies outside Conjecture 2.",
+      "clause": "size",
+      "conclusion": "Every size satisfying the lower bound is subject to the root condition under the other hypotheses.",
+      "definitions": "The parameter n indexes the first n+1 terms and is the upper index in equation (3).",
+      "dependencies": "Natural indices in Finset.range (n + 1) agree with the indices in equation (3).",
+      "hypotheses": "The assertion assumes 3 ≤ n for the full scope of the sequence constraints and root conclusion.",
+      "nonvacuity": "The finite sequence (0, 1, 1, 0) with unit shifts gives admissible input at the included size n = 3.",
+      "quantifiers": "The source ranges over every integer n at least three, the same values as the naturals at least three.",
+      "scope_and_credit": "This is the size bound of Karp’s Conjecture 2 on printed page 2 of arXiv:1203.1482v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero shifts are excluded. Equal shifts and unequal shifts are both allowed at every positive size.",
+      "clause": "shifts",
+      "conclusion": "The root statement covers the whole positive-shift region under the listed sequence conditions.",
+      "definitions": "The shifts act by substituting X plus their constant values into the rising factorial polynomials.",
+      "dependencies": "Mathlib Polynomial.comp and the canonical real-to-complex map implement the shifts used in equation (3).",
+      "hypotheses": "The two real inequalities are the standing assumptions α, β > 0 beside equation (2) on page 1.",
+      "nonvacuity": "Unit shifts meet the inequalities, as do unequal positive shifts such as α = 1 and β = 2.",
+      "quantifiers": "The target quantifies over each pair of real shifts independently, then imposes strict positivity on each.",
+      "scope_and_credit": "Karp’s general-shift Conjecture 2 includes the unit-shift case covered by its own quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 0 and n are checked. Any values used to extend the finite input beyond n leave the assertion invariant.",
+      "clause": "finite-input",
+      "conclusion": "The root condition is asserted for each such finite input satisfying the remaining hypotheses.",
+      "definitions": "A finite real list is identified by its values on the closed integer interval from 0 to n.",
+      "dependencies": "Equation (3) involves only f k and f (n − k) with k in the range from zero to n.",
+      "hypotheses": "Every relevant entry is nonnegative and some relevant entry is nonzero, as in the standing convention.",
+      "nonvacuity": "For n = 3 the list (0, 1, 1, 0) satisfies both conditions and provides a nonzero entry at k = 1.",
+      "quantifiers": "Each real input on indices 0 through n is represented by a function on the naturals, read only on those indices.",
+      "scope_and_credit": "Page 1 supplies nonnegativity and the opening sentence of section 2 on page 3 supplies the nonzero convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 0 does not trigger propagation. For N = n the sole tail index is n, where the hypothesis already gives zero.",
+      "clause": "zero-propagation",
+      "conclusion": "Each relevant later entry is zero whenever the triggering hypothesis holds, as required for the root claim.",
+      "definitions": "The source’s phrase without internal zeros is implemented by the explicit zero propagation rule stated after (2).",
+      "dependencies": "The finite restriction uses n from equation (3). Extension by zeros after n obeys the source tail rule.",
+      "hypotheses": "A zero at a positive index triggers the condition throughout its finite tail. The sequence may start with f 0 = 0.",
+      "nonvacuity": "The list (0, 1, 1, 0) illustrates an allowed zero at index 0 and an allowed tail starting at N = n = 3.",
+      "quantifiers": "For each positive index N at most n with f N = 0, the condition ranges over every k from N through n.",
+      "scope_and_credit": "Page 1 of Karp’s paper specifies N > 0 and propagation for k ≥ N in the prose after equation (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower neighbor index is 0 at k = 1 and the upper neighbor index is n at k = n−1. The guards keep natural subtraction exact and all entries within the finite input.",
+      "clause": "strict-log-concavity",
+      "conclusion": "The strict inequalities are hypotheses for the Hurwitz stability conclusion for every complex root.",
+      "definitions": "Strict log-concavity compares the square of the middle term to the product of its two adjacent terms.",
+      "dependencies": "Only real multiplication, squaring and ordering are involved in the log-concavity hypothesis.",
+      "hypotheses": "The relation in the source is strict. Lean reverses the operands and uses the equivalent strict less-than sign.",
+      "nonvacuity": "At n = 3 and f = (0, 1, 1, 0), both required strict inequalities read 0 < 1.",
+      "quantifiers": "The inequality must hold at every integer k from 1 to n−1, expressed as 1 ≤ k and k < n.",
+      "scope_and_credit": "This is the strict condition of Karp’s Conjecture 2, distinct in strength from the weak inequality used in Theorem A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is 1. Terms at k = 0 and k = n therefore use one factor of order zero.",
+      "clause": "rising-factorial",
+      "conclusion": "The two products in equation (3) use exactly the rising-factorial convention fixed by the source.",
+      "definitions": "Polynomial.ascPochhammer represents the ascending product with factors X plus j. Composition evaluates it at the shifted polynomial.",
+      "dependencies": "The definition uses Mathlib.RingTheory.Polynomial.Pochhammer with coefficients in the complex numbers.",
+      "hypotheses": "The orders k and n−k in equation (3) are naturals because the sum ranges from zero to n.",
+      "nonvacuity": "The summation endpoints occur for every admitted n, so the order-zero convention applies to the summands.",
+      "quantifiers": "The product uses each integer j with 0 ≤ j < r for a nonnegative order r, including r = 0.",
+      "scope_and_credit": "The convention is Karp’s rising factorial definition immediately after equation (1) on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both summation endpoints are present. Their zero-order rising factorials are read as 1.",
+      "clause": "polynomial",
+      "conclusion": "The target uses this very polynomial when requiring that arbitrary complex zeros have negative real part.",
+      "definitions": "The constant weight is f k times f (n−k) times n.choose k. It multiplies the difference of the two products in (3).",
+      "dependencies": "Mathlib supplies the finite sum, Polynomial.C, real and natural casts, composition and ascPochhammer.",
+      "hypotheses": "Both products use orders k and n−k. Their respective shift pairs are (α, β) and (α+β, 0).",
+      "nonvacuity": "The sum defines a polynomial for every admitted set of parameters, for example for n = 3 and unit shifts.",
+      "quantifiers": "The polynomial sums once over every k from 0 through n for each fixed n, finite input and pair of shifts.",
+      "scope_and_credit": "Equation (3) on page 2 fixes the weights, the order of subtraction and the placement of the shifts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The imaginary axis lies outside the allowed open half-plane. The literal evaluation rule applies to all z if Q is zero.",
+      "clause": "root-condition",
+      "conclusion": "The target states Karp’s affirmative all-roots assertion. A root of real part zero would already falsify that instance.",
+      "definitions": "A zero means polynomial evaluation equals zero and Hurwitz stability means strictly negative real part at each zero.",
+      "dependencies": "Mathlib complex polynomial evaluation and Complex.re implement the source definition over the complex numbers.",
+      "hypotheses": "The implication assumes only that z evaluates to zero once the preceding input hypotheses hold.",
+      "nonvacuity": "The admissible unit-shift example n = 3 and f = (0, 1, 1, 0) gives Q(x) = 6(x+2) by substitution in (3), with a genuine zero.",
+      "quantifiers": "After the full admissibility conditions, the last quantifier ranges over every complex number z.",
+      "scope_and_credit": "Page 2 gives Karp’s proposed assertion. Theorem A on the same page concerns values on the nonnegative real axis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30bf2728f5f73fe87aaa1e53bc7fdc717a20941ff9a3c16361ec2b5fad29457f",
+  "repository": "lean4human/L4H-20261209-162500-585F-KarpRisingFactorialHurwitzStability",
+  "reviewer_operation": "site-review-lBGjTeHlo2uQyHFeebAKFse_JxPzTug19mhXv-D-DRQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages 1–3 of arXiv:1203.1482v1 ground the size and shift quantifiers, finite nonnegative nonzero input, positive-index zero rule, strict interior inequalities, rising factorial convention, equation (3) and strict Hurwitz conclusion. The frozen README and Target cover all of these clauses, with the direction of Conjecture 2 preserved. The fixed refutation applies to that same statement.",
+  "source_digest": "5c5aecceafd23730d9c642d75c0050adaf121d52f8cd9efa7d9f079830138c77",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "定理 A 在对数凹条件下给出多项式在非负实轴上的非负性。这个猜想进一步要求严格对数凹时所有复零点都位于左半平面。引言还把这一零点位置条件与猜想 1 的系数正性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 3 case and both summation endpoints are included. Order zero contributes 1, the zero at index 0 is permitted, and roots on the imaginary axis violate strict stability.",
+        "correspondence": {
+          "conclusion": "For every eligible input and every complex zero, the real part is strictly negative. The Lean proposition states the affirmative stability claim.",
+          "correspondence": "Each manuscript clause has an exact excerpt and exact Lean fragment. The only index representation change takes a natural n subject to n ≥ 3 and reads f only from index zero through n.",
+          "definitions": "The explicit finite sum uses the ascending factorial product, the binomial weight, the two shifted products in source order, and evaluation at complex numbers.",
+          "hypotheses": "The target assumes n ≥ 3, each real shift strictly positive, a nonnegative nonzero finite input, zero propagation starting at positive indices, and strict log-concavity at every interior index.",
+          "reviewer": "site-review-lBGjTeHlo2uQyHFeebAKFse_JxPzTug19mhXv-D-DRQ",
+          "scope": "The review covers the whole general positive-shift Conjecture 2 in arXiv v1. Karp’s earlier presentations are cited by the paper. The formal refutation is credited to TrureTuring.",
+          "source_statement": "The frozen README restates Karp’s Conjecture 2 and the preceding Hurwitz definition on page 2, together with (3) and the input conventions on pages 1 and 3."
+        },
+        "dependencies": "The target uses only Mathlib for complex polynomials and rising factorials. The fixed TrureTuring declaration is an imported dependency of the solution claiming the negation.",
+        "domains": "The size and sequence indices are natural numbers, the two shifts and sequence values are real, and zeros are complex. Restriction to the first n+1 entries preserves the finite data.",
+        "evidence": {
+          "audit_sha256": "4ebac140e8a5c92fc13c20139a963d57f19a751fe3845c90f7157ca416f3cfc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30bf2728f5f73fe87aaa1e53bc7fdc717a20941ff9a3c16361ec2b5fad29457f"
+        },
+        "nonvacuity": "Set n = 3 and α = β = 1 with first entries (0, 1, 1, 0). The positive-index zero is at n, the two strict inequalities are 0 < 1, and equation (3) gives 6(x+2).",
+        "preparer": "site-publication-4c367214f094fc9ed2f1849a165eec0feb90dd79",
+        "reviewer": "site-review-lBGjTeHlo2uQyHFeebAKFse_JxPzTug19mhXv-D-DRQ",
+        "source_sha256": "5c5aecceafd23730d9c642d75c0050adaf121d52f8cd9efa7d9f079830138c77",
+        "target_digest": "3b5111a0992f6a32486b7969d4726f951c9936a54276e84c4a761afd3f4ca71c"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp"
@@ -34,7 +58,7 @@
         "revision": "4c367214f094fc9ed2f1849a165eec0feb90dd79",
         "sha256": "5c5aecceafd23730d9c642d75c0050adaf121d52f8cd9efa7d9f079830138c77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b5111a0992f6a32486b7969d4726f951c9936a54276e84c4a761afd3f4ca71c"
     }
   }

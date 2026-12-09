@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take any integer $n\\ge 3$, real shifts",
+      "id": "size",
+      "lean_fragment": "∀ (n : ℕ) (α : ℝ) (β : ℝ) (f : ℕ → ℝ),\n    3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "real shifts $\\alpha,\\beta>0$, and a real sequence",
+      "id": "shifts",
+      "lean_fragment": "    0 < α →\n    0 < β →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a real sequence $f_0,\\ldots,f_n$ of nonnegative entries, at least one of which is nonzero.",
+      "id": "finite-input",
+      "lean_fragment": "    (∀ k : ℕ, k ≤ n → 0 ≤ f k) →\n    (∃ k : ℕ, k ≤ n ∧ f k ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $f_N=0$ for some $1\\le N\\le n$, require $f_k=0$ for every $N\\le k\\le n$.",
+      "id": "zero-propagation",
+      "lean_fragment": "    (∀ N : ℕ, 0 < N → N ≤ n → f N = 0 →\n      ∀ k : ℕ, N ≤ k → k ≤ n → f k = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_k^2>f_{k-1}f_{k+1}\\quad (1\\le k<n)\n$$",
+      "id": "strict-log-concavity",
+      "lean_fragment": "    (∀ k : ℕ, 1 ≤ k → k < n → f (k - 1) * f (k + 1) < (f k) ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(x)_r=\\prod_{j=0}^{r-1}(x+j),\\qquad (x)_0=1\n$$",
+      "id": "rising-factorial",
+      "lean_fragment": "      (((ascPochhammer ℂ k).comp (X + C (α : ℂ))) *\n          ((ascPochhammer ℂ (n - k)).comp (X + C (β : ℂ))) -\n        ((ascPochhammer ℂ k).comp (X + C ((α + β : ℝ) : ℂ))) *\n          ascPochhammer ℂ (n - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nQ_n^{\\alpha,\\beta}(x)=\n\\sum_{k=0}^{n} f_kf_{n-k}\\binom{n}{k}\n\\left[(x+\\alpha)_k(x+\\beta)_{n-k}-(x+\\alpha+\\beta)_k(x)_{n-k}\\right]\n$$",
+      "id": "polynomial",
+      "lean_fragment": "noncomputable def KarpRisingFactorial.Q (n : ℕ) (f : ℕ → ℝ) (α β : ℝ) : ℂ[X] :=\n  ∑ k ∈ Finset.range (n + 1),\n    C ((f k : ℂ) * (f (n - k) : ℂ) * (n.choose k : ℂ)) *\n      (((ascPochhammer ℂ k).comp (X + C (α : ℂ))) *\n          ((ascPochhammer ℂ (n - k)).comp (X + C (β : ℂ))) -\n        ((ascPochhammer ℂ k).comp (X + C ((α + β : ℝ) : ℂ))) *\n          ascPochhammer ℂ (n - k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every admissible choice of parameters make $Q_n^{\\alpha,\\beta}$ Hurwitz stable? In other words, must every $z\\in\\mathbb{C}$ satisfying $Q_n^{\\alpha,\\beta}(z)=0$ have $\\operatorname{Re}(z)<0$?",
+      "id": "root-condition",
+      "lean_fragment": "    ∀ z : ℂ, (KarpRisingFactorial.Q n f α β).eval z = 0 → z.re < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c367214f094fc9ed2f1849a165eec0feb90dd79",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the polynomial of equation (3), the source input conventions and its universal Hurwitz condition. The prepared solution cites the negation of the matching upstream claim at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "credit": "Dmitrii Karp states Conjecture 2 in arXiv:1203.1482v1 and cites his earlier presentations. The fixed TrureTuring theorem result formally refutes it. The TrureTuring archive records an independent written counterexample in mathdb-323157.",
+      "motivation": "Karp’s Theorem A concerns values on the nonnegative real axis. Conjecture 2 asks whether strict log-concavity forces every complex zero of the general positive-shift polynomial into the open left half-plane.",
+      "statement": "Does every admissible choice of parameters make $Q_n^{\\alpha,\\beta}$ Hurwitz stable? In other words, must every $z\\in\\mathbb{C}$ satisfying $Q_n^{\\alpha,\\beta}(z)=0$ have $\\operatorname{Re}(z)<0$?",
+      "title": "Karp’s Conjecture 2 on Hurwitz stability of rising factorial polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 冻结目标逐项表达式 (3) 的多项式、原文的数列约定和全称稳定性条件。否证引用 TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 对同一命题的否定。",
+      "credit": "德米特里·卡尔普在 arXiv:1203.1482v1 中陈述了猜想 2 并指向更早的报告。TrureTuring 的固定声明 result 给出形式化否证。TrureTuring 档案另记载了 mathdb-323157 的独立书面反例。",
+      "motivation": "卡尔普的定理 A 讨论多项式在非负实轴上的取值。猜想 2 询问严格对数凹是否能使任意正平移所得的多项式的所有复零点都落在开左半平面。",
+      "statement": "对每组满足下列假设的参数，$Q_n^{\\alpha,\\beta}$ 都是赫尔维茨稳定的吗？也就是说，对每个 $z\\in\\mathbb{C}$，若 $Q_n^{\\alpha,\\beta}(z)=0$，是否必有 $\\operatorname{Re}(z)<0$？",
+      "title": "卡尔普关于升阶乘多项式赫尔维茨稳定性的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162500-585F-KarpRisingFactorialHurwitzStability",
+  "review_scope": {
+    "boundary_cases": "The n = 3 case and both summation endpoints are included. Order zero contributes 1, the zero at index 0 is permitted, and roots on the imaginary axis violate strict stability.",
+    "correspondence": {
+      "conclusion": "For every eligible input and every complex zero, the real part is strictly negative. The Lean proposition states the affirmative stability claim.",
+      "correspondence": "Each manuscript clause has an exact excerpt and exact Lean fragment. The only index representation change takes a natural n subject to n ≥ 3 and reads f only from index zero through n.",
+      "definitions": "The explicit finite sum uses the ascending factorial product, the binomial weight, the two shifted products in source order, and evaluation at complex numbers.",
+      "hypotheses": "The target assumes n ≥ 3, each real shift strictly positive, a nonnegative nonzero finite input, zero propagation starting at positive indices, and strict log-concavity at every interior index.",
+      "reviewer": "site-review-lBGjTeHlo2uQyHFeebAKFse_JxPzTug19mhXv-D-DRQ",
+      "scope": "The review covers the whole general positive-shift Conjecture 2 in arXiv v1. Karp’s earlier presentations are cited by the paper. The formal refutation is credited to TrureTuring.",
+      "source_statement": "The frozen README restates Karp’s Conjecture 2 and the preceding Hurwitz definition on page 2, together with (3) and the input conventions on pages 1 and 3."
+    },
+    "dependencies": "The target uses only Mathlib for complex polynomials and rising factorials. The fixed TrureTuring declaration is an imported dependency of the solution claiming the negation.",
+    "domains": "The size and sequence indices are natural numbers, the two shifts and sequence values are real, and zeros are complex. Restriction to the first n+1 entries preserves the finite data.",
+    "nonvacuity": "Set n = 3 and α = β = 1 with first entries (0, 1, 1, 0). The positive-index zero is at n, the two strict inequalities are 0 < 1, and equation (3) gives 6(x+2).",
+    "preparer": "site-publication-4c367214f094fc9ed2f1849a165eec0feb90dd79",
+    "reviewer": "site-review-lBGjTeHlo2uQyHFeebAKFse_JxPzTug19mhXv-D-DRQ",
+    "source_sha256": "5c5aecceafd23730d9c642d75c0050adaf121d52f8cd9efa7d9f079830138c77",
+    "target_digest": "3b5111a0992f6a32486b7969d4726f951c9936a54276e84c4a761afd3f4ca71c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp"
+    ],
+    "locator": "Section 1, Conjecture 2 and equation (3), printed p. 2. See Section 1, the standing hypotheses following equation (2), p. 1, and Section 2, the opening nonzero convention, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Karp posed the general positive-shift conjecture in the introduction. TrureTuring gives a complete formal refutation in D5.S3.Analytic.SeriesInequalities.KarpRisingFactorialHurwitzRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The TrureTuring archive also records an independent written counterexample in PrincipiaMathOrg/math-solutions, mathdb-323157.",
+    "revision": "4c367214f094fc9ed2f1849a165eec0feb90dd79",
+    "sha256": "5c5aecceafd23730d9c642d75c0050adaf121d52f8cd9efa7d9f079830138c77"
+  },
+  "source_digest": "5c5aecceafd23730d9c642d75c0050adaf121d52f8cd9efa7d9f079830138c77",
+  "sources": {
+    "README.md": {
+      "sha256": "5c5aecceafd23730d9c642d75c0050adaf121d52f8cd9efa7d9f079830138c77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Polynomial.Basic\nimport Mathlib.RingTheory.Polynomial.Pochhammer\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The rising factorial polynomial in equation (3) of arXiv:1203.1482v1. -/\nnoncomputable def KarpRisingFactorial.Q (n : ℕ) (f : ℕ → ℝ) (α β : ℝ) : ℂ[X] :=\n  ∑ k ∈ Finset.range (n + 1),\n    C ((f k : ℂ) * (f (n - k) : ℂ) * (n.choose k : ℂ)) *\n      (((ascPochhammer ℂ k).comp (X + C (α : ℂ))) *\n          ((ascPochhammer ℂ (n - k)).comp (X + C (β : ℂ))) -\n        ((ascPochhammer ℂ k).comp (X + C ((α + β : ℝ) : ℂ))) *\n          ascPochhammer ℂ (n - k))\n\n/-- Karp's Conjecture 2 of arXiv:1203.1482v1, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (α : ℝ) (β : ℝ) (f : ℕ → ℝ),\n    3 ≤ n →\n    0 < α →\n    0 < β →\n    (∀ k : ℕ, k ≤ n → 0 ≤ f k) →\n    (∃ k : ℕ, k ≤ n ∧ f k ≠ 0) →\n    (∀ N : ℕ, 0 < N → N ≤ n → f N = 0 →\n      ∀ k : ℕ, N ≤ k → k ≤ n → f k = 0) →\n    (∀ k : ℕ, 1 ≤ k → k < n → f (k - 1) * f (k + 1) < (f k) ^ 2) →\n    ∀ z : ℂ, (KarpRisingFactorial.Q n f α β).eval z = 0 → z.re < 0\n",
+    "state": "preparing",
+    "target_digest": "3b5111a0992f6a32486b7969d4726f951c9936a54276e84c4a761afd3f4ca71c"
+  },
+  "target_id": "proposition"
+}
